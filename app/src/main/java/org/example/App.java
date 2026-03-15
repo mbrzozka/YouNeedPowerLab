@@ -4,11 +4,15 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        // Basic tests
+        System.out.println("T(1) = " + calc.value(1));
+        System.out.println("T(5) = " + calc.value(5));
+        System.out.println("Add T(3) + T(4) = " + calc.add(3, 4));
+        System.out.println("Subtract T(6) - T(2) = " + calc.subtract(6, 2));
+        // Add-ons
+        System.out.println("Multiply T(3) * T(2) = " + calc.multiply(3, 2));
+        System.out.println("Divide T(4) / T(2) = " + calc.divide(4, 2));
     }
 }

@@ -6,9 +6,57 @@ package org.example;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+public class AppTest {
+    // Test value() method for T1, T2, T3, T4
+    @Test
+    public void testValue() {
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        assertEquals(1, calc.value(1));
+        assertEquals(3, calc.value(2));
+        assertEquals(6, calc.value(3));
+        assertEquals(10, calc.value(4));
+    }
+
+    // Test add() method for T2 + T3
+    @Test
+    public void testAdd() {
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        // T2 = 3, T3 = 6
+        // 3 + 6 = 9
+        assertEquals(9, calc.add(2, 3));
+    }
+
+    // Test subtract() method for T4 - T2
+    @Test
+    public void testSubtract() {
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        // T4 = 10, T2 = 3
+        // 10 - 3 = 7
+        assertEquals(7, calc.subtract(4, 2));
+    }
+
+    // Add-on: Test multiply() method for T3 * T2
+    @Test
+    public void testMultiply() {
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        // T3 = 6, T2 = 3
+        // 6 * 3 = 18
+        assertEquals(18, calc.multiply(3, 2));
+    }
+
+    // Add-on: Test divide() method for T4 / T2
+    @Test
+    public void testDivide() {
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        // T4 = 10, T2 = 3
+        // 10 / 3 = 3.333
+        assertEquals(10.0 / 3.0, calc.divide(4, 2));
+    }
+
+    // Add-on: Test divide() method for division by zero
+    @Test
+    public void testDivideByZero() {
+        TriangleNumberCalculator calc = new TriangleNumberCalculator();
+        assertThrows(ArithmeticException.class, () -> calc.divide(4, 0));
     }
 }
